@@ -1,0 +1,62 @@
+browser:
+  headless: false
+  channel: "chrome"
+  user_data_dir: "browser_profile"
+  viewport:
+    width: 1440
+    height: 900
+  locale: "en-US"
+  timezone_id: "America/New_York"
+
+amazon:
+  base_url: "https://www.amazon.com"
+  # Login detection
+  login_check_selector: "#nav-link-accountList-nav-line-1"
+  login_prompt_text: "Sign in"
+  # RUFUS chat selectors (verified from DOM inspection 2026-02-26)
+  rufus_button_selector: "#nav-rufus-disco"
+  chat_input_selector: "#rufus-text-area"
+  send_button_selector: "#rufus-submit-button"
+  # Response detection
+  response_container_selector: ".rufus-papyrus-active-turn"
+  response_text_selector: ".rufus-markdown-paragraph"
+  loader_selector: "#rufus-conversation-loader-container"
+  # Product card selectors
+  product_card_selector: "[data-csa-c-group-id^='container-']"
+  product_card_title_selector: "img.css-9pa8cd"
+  product_card_image_selector: "img.css-9pa8cd"
+  more_details_text: "More details"
+  # New chat (inside overflow menu)
+  overflow_menu_selector: "#rufus-panel-header-overflow-button"
+  new_chat_selector: "#rufus-new-chat-ingress-button"
+
+delays:
+  typing_min_ms: 80
+  typing_max_ms: 200
+  after_type_min_s: 0.5
+  after_type_max_s: 1.5
+  streaming_poll_interval_ms: 500
+  streaming_timeout_s: 60
+  streaming_stable_threshold: 3
+  between_questions_min_s: 5
+  between_questions_max_s: 15
+  page_load_timeout_ms: 30000
+  login_timeout_s: 300
+  login_poll_interval_s: 3
+
+retry:
+  max_attempts: 3
+  backoff_base_s: 2.0
+
+input:
+  file_path: "data/input/questions.csv"
+  question_column: "question"
+
+output:
+  dir: "data/output"
+  screenshots_subdir: "screenshots"
+  excel_filename_prefix: "rufus_results"
+  screenshot_width_px: 600
+  screenshot_height_px: 400
+  row_height_pt: 200
+  screenshot_retry_attempts: 2

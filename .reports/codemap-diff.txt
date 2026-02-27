@@ -1,0 +1,47 @@
+Codemap Update Report — 2026-02-27
+====================================
+
+Previous scan: 2026-02-27 (earlier today)
+Current scan:  2026-02-27
+
+Files scanned:   22 Python modules
+Total lines:     1,619 (was 1,486 — +133 lines, +9%)
+
+Modified Files Since Last Scan
+------------------------------
+1. rufusgo/capture/screenshot.py    82 → 212 lines (+130)
+   - Added _JS_EXPAND_ANCESTORS / _JS_RESTORE_ANCESTORS JS helpers
+   - Added ScreenshotCapture class with full retry logic
+   - Style-override technique: expand scrollable ancestors, capture, restore
+   - capture_chat_pane() and capture_product_card() methods with configurable retry
+
+2. rufusgo/utils/config_loader.py   184 → 187 lines (+3)
+   - Added screenshot_retry_attempts field to OutputConfig (default 2)
+
+Files Added:     0
+Files Removed:   0
+
+New Dependencies Detected
+-------------------------
+None (requirements.txt unchanged)
+
+Architecture Changes
+--------------------
+- ScreenshotCapture now documented as a key class in backend.md
+- Style-override pattern added to architecture.md key decisions
+- OutputConfig gained screenshot_retry_attempts configuration
+
+Codemaps Updated
+----------------
+- docs/CODEMAPS/architecture.md  (line counts, new design decision)
+- docs/CODEMAPS/backend.md       (added ScreenshotCapture class docs)
+- docs/CODEMAPS/data.md          (output config field addition)
+- docs/CODEMAPS/dependencies.md  (no changes needed)
+
+Staleness Warnings
+------------------
+None — all codemaps were generated/updated today.
+
+Test Coverage
+-------------
+⚠ 0% coverage (no test files in tests/). Target: 80%.
